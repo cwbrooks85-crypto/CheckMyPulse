@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CheckMyPulse | Google Developer Organization</title>
+  <meta name="description" content="CheckMyPulse is a Google Developer organization building intuitive health tracking, real-time telemetry, and Wear OS applications." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-dark: #0f172a;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --accent-pulse: #ef4444;      /* Vibrant Pulse Red */
+      --accent-pulse-soft: #fef2f2;
+      --google-blue: #4285f4;
+      --google-green: #34a853;
+      --google-yellow: #fbbc05;
+      --border-color: #e2e8f0;
+      --radius: 14px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-primary);
+      line-height: 1.6;
+    }
+
+    code, .mono {
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-pulse-soft);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--accent-pulse);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: #cbd5e1;
+      background: var(--bg-secondary);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 88px 0 72px;
+      background: radial-gradient(circle at top right, #fef2f2 0%, transparent 45%),
+                  radial-gradient(circle at bottom left, #eff6ff 0%, transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--google-blue);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--google-green);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-pulse);
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Interactive Pulse Card */
+    .pulse-card {
+      background: var(--bg-dark);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #1e293b;
+    }
+
+    .pulse-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(52, 168, 83, 0.15);
+      color: #4ade80;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .ecg-container {
+      background: #020617;
+      border-radius: 12px;
+      padding: 20px 12px;
+      margin-bottom: 20px;
+      border: 1px solid #1e293b;
+      overflow: hidden;
+    }
+
+    .ecg-line {
+      stroke: var(--accent-pulse);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: drawPulse 2.4s linear infinite;
+    }
+
+    @keyframes drawPulse {
+      0% { stroke-dashoffset: 400; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .pulse-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 52px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Stack / Focus Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+    }
+
+    .icon-blue { background: #eff6ff; color: var(--google-blue); }
+    .icon-red { background: #fef2f2; color: var(--accent-pulse); }
+    .icon-green { background: #f0fdf4; color: var(--google-green); }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* App Showcase */
+    .app-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .app-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--google-blue);
+    }
+
+    .app-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Developer & Contact Section */
+    .contact-box {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 18px;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .contact-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark);
+      color: #cbd5e1;
+      padding: 48px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: #fff;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Modal for Privacy Policy */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-close {
+      background: var(--bg-secondary);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-body h4 {
+      margin: 18px 0 6px;
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .contact-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid var(--border-color);
+        gap: 18px;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        CheckMyPulse
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#mission">Focus</a>
+        <a href="#apps">Apps &amp; Projects</a>
+        <a href="#organization">Organization</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 8px 16px;">Contact Us</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Google Developer Organization
+        </div>
+        <h1>Smart Software That Keeps a <span>Pulse</span> on What Matters.</h1>
+        <p>
+          <strong>CheckMyPulse</strong> builds reliable, privacy-first Android, Wear OS, and Cloud applications designed for real-time health insights and continuous system monitoring.
+        </p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn btn-primary">Explore Our Apps</a>
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn btn-outline">
+            Google Play Developer Page
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Card -->
+      <div class="pulse-card">
+        <div class="pulse-card-header">
+          <span class="mono">org.checkmypulse.telemetry</span>
+          <span class="status-pill">● Active</span>
+        </div>
+
+        <div class="ecg-container">
+          <svg viewBox="0 0 360 80" width="100%" height="80">
+            <path class="ecg-line" d="M0,45 L60,45 L75,45 L85,20 L95,68 L108,10 L120,58 L130,45 L195,45 L210,45 L220,25 L230,65 L242,14 L254,56 L265,45 L360,45"/>
+          </svg>
+        </div>
+
+        <div class="pulse-metrics">
+          <div class="metric-box">
+            <div class="metric-label">Live Rate</div>
+            <div class="metric-val mono" id="bpmValue">72 BPM</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Platform</div>
+            <div class="metric-val">Android / Wear</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Uptime</div>
+            <div class="metric-val mono">99.98%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Tech Stack -->
+  <section id="mission" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>Built with the Google Ecosystem</h2>
+        <p>We leverage modern Android architecture, Google Cloud, and on-device intelligence to create fast, dependable experiences.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box icon-red">♥</div>
+          <h3>Health Connect &amp; Wear OS</h3>
+          <p>Seamless integration with Google Health Connect and Wear OS sensors for accurate, battery-efficient biometric tracking.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box icon-blue">⚡</div>
+          <h3>Kotlin &amp; Jetpack Compose</h3>
+          <p>Modern Material You interfaces engineered for smooth 120Hz responsiveness across phones, tablets, and smartwatches.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box icon-green">🛡</div>
+          <h3>Privacy-First Architecture</h3>
+          <p>User data stays encrypted and under user control. Zero third-party data brokering and transparent Play Store compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apps & Projects -->
+  <section id="apps">
+    <div class="container">
+      <div class="section-header">
+        <h2>Apps &amp; Developer Projects</h2>
+        <p>Explore the software suite published and maintained by the CheckMyPulse organization.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="app-tag">Wear OS &amp; Android</span>
+          <h3>CheckMyPulse Companion</h3>
+          <p>Continuous heart-rate trend visualizations, resting pulse history, and customizable threshold alerts right on your wrist.</p>
+          <a href="https://play.google.com/store" target="_blank" rel="noopener" class="app-link">View on Google Play →</a>
+        </div>
+
+        <div class="card">
+          <span class="app-tag">Developer Utility</span>
+          <h3>PulseCheck API Monitor</h3>
+          <p>Lightweight mobile uptime and endpoint heartbeat checker for developers running Firebase and Google Cloud workloads.</p>
+          <a href="#contact" class="app-link">Request Beta Access →</a>
+        </div>
+
+        <div class="card">
+          <span class="app-tag">Open Source SDK</span>
+          <h3>VitalSync Kotlin Library</h3>
+          <p>An open-source wrapper simplifying Health Services API permissions and background sensor polling for Android teams.</p>
+          <a href="https://github.com" target="_blank" rel="noopener" class="app-link">Explore Documentation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organization & Support (Google Play Verification Friendly) -->
+  <section id="organization" class="section-alt">
+    <div class="container">
+      <div class="contact-box" id="contact">
+        <div>
+          <span class="app-tag" style="background: #eff6ff; color: var(--google-blue);">Organization Profile</span>
+          <h2 style="font-size: 1.85rem; margin-bottom: 14px;">Support &amp; Verification</h2>
+          <p style="color: var(--text-muted); margin-bottom: 22px;">
+            Have questions about a CheckMyPulse application, need technical support, or want to collaborate on a Google Developer project? Reach out directly to our team.
+          </p>
+          <button class="btn btn-outline" id="openPrivacyBtn">Read Privacy Policy</button>
+        </div>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <span>Organization Name</span>
+            <strong>CheckMyPulse</strong>
+          </div>
+          <div class="contact-item">
+            <span>Developer Support Email</span>
+            <a href="mailto:support@checkmypulse.dev" class="mono" style="color: var(--google-blue);">support@checkmypulse.dev</a>
+          </div>
+          <div class="contact-item">
+            <span>Package Namespace</span>
+            <span class="mono" style="text-transform: none; color: var(--text-main);">com.checkmypulse.*</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="logo" style="color: #fff;">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          CheckMyPulse
+        </div>
+
+        <div class="footer-links">
+          <a href="#mission">Focus</a>
+          <a href="#apps">Apps</a>
+          <button id="footerPrivacyBtn">Privacy Policy</button>
+          <a href="mailto:support@checkmypulse.dev">Support</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> CheckMyPulse. All rights reserved.</p>
+        <p>Google Play and Wear OS are trademarks of Google LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div
