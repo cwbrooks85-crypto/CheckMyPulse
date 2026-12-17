@@ -13,14 +13,11 @@
   <style>
     :root {
       --bg-outer: #090707;
-      --bg-frame: rgba(18, 15, 14, 0.92);
       --bg-card: #171413;
-      --bg-card-hover: #1e1917;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-gold: rgba(244, 184, 96, 0.55);
       --gold: #f4b860;
       --gold-bright: #ffd089;
-      --red-glow: #c93829;
       --text-main: #f5f2ef;
       --text-muted: #9e9691;
       --radius-lg: 18px;
@@ -45,7 +42,7 @@
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      padding: 28px 16px 48px;
+      padding: 20px 14px 40px;
     }
 
     a {
@@ -60,28 +57,9 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 4% 48%, rgba(196, 48, 32, 0.32) 0%, transparent 36%),
-        radial-gradient(circle at 96% 48%, rgba(196, 48, 32, 0.30) 0%, transparent 36%),
-        radial-gradient(circle at 50% 0%, rgba(244, 184, 96, 0.08) 0%, transparent 45%);
-    }
-
-    /* Glowing Side Pulse Waveforms */
-    .wave-bg {
-      position: fixed;
-      top: 50%;
-      left: 0;
-      width: 100%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.78;
-    }
-
-    .wave-path {
-      fill: none;
-      stroke: url(#pulseGrad);
-      stroke-width: 2.5;
-      filter: drop-shadow(0 0 10px rgba(226, 67, 45, 0.75));
+        radial-gradient(circle at 4% 48%, rgba(196, 48, 32, 0.30) 0%, transparent 38%),
+        radial-gradient(circle at 96% 48%, rgba(196, 48, 32, 0.28) 0%, transparent 38%),
+        radial-gradient(circle at 50% 0%, rgba(244, 184, 96, 0.10) 0%, transparent 45%);
     }
 
     /* Main Framed Window Container */
@@ -90,15 +68,14 @@
       z-index: 2;
       max-width: 1140px;
       margin: 0 auto;
-      background: linear-gradient(180deg, rgba(24, 20, 18, 0.95) 0%, rgba(13, 11, 10, 0.97) 100%);
+      background: linear-gradient(180deg, rgba(24, 20, 18, 0.96) 0%, rgba(13, 11, 10, 0.98) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      border-top: 1px solid rgba(244, 184, 96, 0.22);
+      border-top: 1px solid rgba(244, 184, 96, 0.28);
       border-radius: 20px;
       box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.85),
+        0 24px 70px rgba(0, 0, 0, 0.85),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
       overflow: hidden;
-      backdrop-filter: blur(16px);
     }
 
     /* Top Navigation */
@@ -106,9 +83,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 32px;
+      padding: 14px 28px;
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(15, 13, 12, 0.65);
+      background: rgba(15, 13, 12, 0.72);
     }
 
     .brand {
@@ -129,7 +106,7 @@
     .nav-center {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-link {
@@ -139,15 +116,12 @@
       font-size: 0.88rem;
       font-weight: 500;
       color: var(--text-muted);
-      padding: 8px 2px;
+      padding: 6px 2px;
       border-bottom: 2px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
 
-    .nav-link:hover {
-      color: #fff;
-    }
-
+    .nav-link:hover { color: #fff; }
     .nav-link.active {
       color: var(--gold);
       border-bottom-color: var(--gold);
@@ -160,20 +134,14 @@
     }
 
     .btn-ghost {
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 500;
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.18);
     }
 
     .btn-gold {
@@ -186,20 +154,14 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(244, 184, 96, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(244, 184, 96, 0.4);
     }
 
     .mobile-btn {
       display: none;
-      background: none;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       color: #fff;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-size: 1.1rem;
       cursor: pointer;
@@ -207,19 +169,46 @@
 
     /* Shell Inner Content */
     .shell-body {
-      padding: 56px 48px 48px;
+      padding: 44px 40px 36px;
+      position: relative;
     }
 
-    /* Hero */
+    /* Hero with Integrated Pulse Wave */
     .hero {
+      position: relative;
       text-align: center;
       max-width: 720px;
-      margin: 0 auto 48px;
+      margin: 0 auto 38px;
+      padding: 10px 0 18px;
+    }
+
+    .hero-wave {
+      position: absolute;
+      left: -40px;
+      right: -40px;
+      top: 52%;
+      transform: translateY(-50%);
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.65;
+      z-index: 0;
+    }
+
+    .hero-wave path {
+      fill: none;
+      stroke: url(#pulseGrad);
+      stroke-width: 2.6;
+      filter: drop-shadow(0 0 10px rgba(244, 140, 60, 0.75));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.35rem);
-      font-weight: 700;
+      font-size: clamp(2.15rem, 6vw, 3.35rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
       background: linear-gradient(180deg, #ffffff 25%, #f4c174 100%);
@@ -229,17 +218,17 @@
     }
 
     .hero .tagline {
-      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-size: clamp(1.05rem, 3vw, 1.45rem);
       font-weight: 700;
       color: var(--gold);
-      margin-bottom: 16px;
-      letter-spacing: -0.01em;
+      margin-bottom: 14px;
     }
 
     .hero .subtext {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      line-height: 1.65;
+      font-size: 0.94rem;
+      color: #c5bdb7;
+      line-height: 1.6;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
 
     /* 3-Column App Cards */
@@ -247,7 +236,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      margin-bottom: 64px;
+      margin-bottom: 48px;
     }
 
     .app-card {
@@ -258,23 +247,20 @@
       display: flex;
       flex-direction: column;
       transition: all 0.25s ease;
-      position: relative;
     }
 
-    .app-card:hover,
-    .app-card.featured {
+    .app-card.featured,
+    .app-card:hover {
       border-color: var(--border-gold);
-      box-shadow: 0 0 28px rgba(244, 184, 96, 0.12), inset 0 0 18px rgba(244, 184, 96, 0.04);
-      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(244, 184, 96, 0.14);
     }
 
-    /* Card Preview Stage */
     .preview-stage {
-      height: 185px;
+      height: 190px;
       border-radius: 12px;
       background: radial-gradient(circle at 50% 45%, rgba(244, 184, 96, 0.16) 0%, #0d0b0a 80%);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
       overflow: hidden;
       display: flex;
@@ -287,58 +273,68 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
     }
 
     .mini-phone {
-      width: 68px;
-      height: 132px;
+      width: 70px;
+      height: 138px;
       background: #121212;
       border: 2px solid #35302d;
       border-radius: 12px;
       padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
     }
 
     .mini-phone.center {
-      width: 78px;
-      height: 148px;
-      background: #f8f7f5;
-      color: #111;
+      width: 88px;
+      height: 158px;
+      background: #171413;
       z-index: 3;
       margin: 0 -14px;
-      border-color: #554f4b;
+      border-color: rgba(244, 184, 96, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
     }
 
     .mini-phone-notch {
-      width: 24px;
+      width: 26px;
       height: 4px;
-      background: #2c2826;
+      background: #3a3431;
       border-radius: 4px;
       margin: 0 auto 2px;
     }
 
-    .mini-phone.center .mini-phone-notch {
-      background: #111;
+    .phone-header {
+      font-size: 6.5px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .phone-search {
+      height: 12px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 5px;
+      color: #9e9691;
+      display: flex;
+      align-items: center;
+      padding: 0 5px;
     }
 
     .deal-row {
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 5px;
-      height: 28px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
       padding: 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .mini-phone.center .deal-row {
-      background: #ebe8e4;
-      height: 32px;
+      gap: 4px;
     }
 
     .deal-thumb {
@@ -346,7 +342,24 @@
       height: 18px;
       border-radius: 4px;
       background: linear-gradient(135deg, #f4b860, #c95f29);
+      flex-shrink: 0;
     }
+
+    .deal-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .deal-line {
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      width: 100%;
+    }
+
+    .deal-line.short { width: 65%; opacity: 0.6; }
 
     .deal-pill {
       font-size: 6px;
@@ -360,7 +373,7 @@
     /* Mockup 2: MusicPulse Visualizer */
     .music-stage {
       width: 90%;
-      height: 142px;
+      height: 146px;
       background: linear-gradient(145deg, #1b1716, #0e0c0b);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
@@ -368,22 +381,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
     }
 
-    .win-dots {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
-
-    .win-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #444;
-    }
-
+    .win-dots { display: flex; gap: 4px; align-items: center; }
+    .win-dot { width: 6px; height: 6px; border-radius: 50%; }
     .win-dot.r { background: #ef4444; }
     .win-dot.y { background: #f4b860; }
     .win-dot.g { background: #22c55e; }
@@ -393,7 +394,6 @@
       align-items: center;
       gap: 10px;
       flex: 1;
-      padding: 6px 0;
     }
 
     .album-disc {
@@ -405,16 +405,14 @@
       place-items: center;
       color: #fff;
       font-weight: 800;
-      font-size: 1rem;
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(244, 184, 96, 0.3);
     }
 
     .eq-bars {
       display: flex;
       align-items: center;
       gap: 3px;
-      height: 64px;
+      height: 60px;
       flex: 1;
       justify-content: center;
     }
@@ -432,224 +430,74 @@
 
     @keyframes bounceBar {
       0%, 100% { height: 18px; }
-      50% { height: 56px; }
+      50% { height: 52px; }
     }
 
     /* Mockup 3: PicturePulse Albums */
     .photo-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      flex: 1;
+      gap: 5px;
+      width: 86%;
+      height: 146px;
     }
 
-    .photo-tile {
-      border-radius: 4px;
-      background: linear-gradient(135deg, #d97706, #7c2d12);
-    }
-
+    .photo-tile { border-radius: 6px; background: linear-gradient(135deg, #d97706, #7c2d12); }
     .photo-tile.t2 { background: linear-gradient(135deg, #f4b860, #be123c); }
     .photo-tile.t3 { background: linear-gradient(135deg, #fbbf24, #451a03); }
     .photo-tile.t4 { background: linear-gradient(135deg, #fb7185, #4c1d95); }
 
-    .app-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 2px;
-    }
+    .app-card h3 { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .app-subtitle { font-size: 0.88rem; font-weight: 500; color: #d6cfc9; margin-bottom: 8px; }
+    .app-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
 
-    .app-subtitle {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #d6cfc9;
-      margin-bottom: 10px;
-    }
-
-    .app-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-      flex: 1;
-    }
-
-    /* The Pulse Hub Section */
-    .hub-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .hub-header h2 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .hub-header p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
+    /* Pulse Hub */
+    .hub-header { text-align: center; margin-bottom: 24px; }
+    .hub-header h2 { font-size: 1.65rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .hub-header p { font-size: 0.9rem; color: var(--text-muted); }
 
     .hub-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-bottom: 48px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
     .hub-card {
-      background: rgba(25, 21, 19, 0.75);
+      background: rgba(25, 21, 19, 0.8);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 22px;
-      transition: border-color 0.2s, background 0.2s;
+      padding: 20px;
     }
 
-    .hub-card:hover {
-      border-color: rgba(244, 184, 96, 0.35);
-      background: rgba(31, 26, 23, 0.9);
-    }
+    .hub-card h3 { font-size: 1rem; font-weight: 600; color: var(--gold); margin-bottom: 6px; }
+    .hub-card p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; }
 
-    .hub-icon {
-      color: var(--gold);
-      margin-bottom: 14px;
-      display: inline-flex;
-    }
-
-    .hub-card h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .hub-card p {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Organization Footer inside Shell */
+    /* Footer */
     .shell-footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 22px 48px;
+      padding: 20px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
       font-size: 0.82rem;
       color: var(--text-muted);
       background: rgba(10, 8, 8, 0.5);
     }
 
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-right a,
-    .footer-right button {
-      color: var(--text-muted);
-      background: none;
-      border: none;
-      font: inherit;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-
-    .footer-right a:hover,
-    .footer-right button:hover {
-      color: var(--gold);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #171413;
-      border: 1px solid rgba(244, 184, 96, 0.35);
-      border-radius: 16px;
-      max-width: 560px;
-      width: 100%;
-      padding: 28px;
-      color: var(--text-main);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .modal-close {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.1rem;
-    }
-
-    .modal p, .modal h4 {
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-    }
-
-    .modal p {
-      color: var(--text-muted);
-    }
-
     /* Responsive */
     @media (max-width: 960px) {
-      .apps-grid, .hub-grid {
-        grid-template-columns: 1fr;
-      }
-      .shell-body {
-        padding: 36px 24px 28px;
-      }
-      .shell-footer {
-        padding: 20px 24px;
-      }
+      .apps-grid, .hub-grid { grid-template-columns: 1fr; }
+      .shell-body { padding: 32px 20px 28px; }
+      .shell-footer { padding: 18px 20px; }
     }
 
     @media (max-width: 780px) {
-      body {
-        padding: 12px 10px 32px;
-      }
-      .navbar {
-        padding: 14px 20px;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      .nav-center, .nav-actions {
-        display: none;
-        width: 100%;
-      }
+      body { padding: 10px 8px 28px; }
+      .navbar { padding: 14px 18px; flex-wrap: wrap; gap: 10px; }
+      .nav-center, .nav-actions { display: none; width: 100%; }
       .nav-center.open, .nav-actions.open {
         display: flex;
         flex-direction: column;
@@ -657,34 +505,16 @@
         gap: 12px;
         padding-top: 10px;
       }
-      .mobile-btn {
-        display: block;
-      }
+      .mobile-btn { display: block; }
+      .hero-wave { left: -20px; right: -20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Atmospheric Red/Amber Glow & Side Pulse Waves -->
   <div class="ambient-bg"></div>
-  <svg class="wave-bg" viewBox="0 0 1440 240" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#c93829" stop-opacity="0.1"/>
-        <stop offset="10%" stop-color="#e5533d" stop-opacity="0.9"/>
-        <stop offset="22%" stop-color="#f4b860" stop-opacity="0.5"/>
-        <stop offset="50%" stop-color="#f4b860" stop-opacity="0.15"/>
-        <stop offset="78%" stop-color="#f4b860" stop-opacity="0.5"/>
-        <stop offset="90%" stop-color="#e5533d" stop-opacity="0.9"/>
-        <stop offset="100%" stop-color="#c93829" stop-opacity="0.1"/>
-      </linearGradient>
-    </defs>
-    <path class="wave-path" d="M0,120 L70,120 L90,90 L110,160 L132,35 L155,195 L178,75 L198,135 L220,120 L1220,120 L1242,100 L1264,165 L1286,38 L1308,195 L1330,78 L1350,132 L1372,120 L1440,120" />
-  </svg>
 
-  <!-- Main Dark Glass Shell -->
   <div class="main-shell">
-
     <!-- Navbar -->
     <header class="navbar">
       <a href="#" class="brand">
@@ -697,46 +527,45 @@
       <button class="mobile-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
 
       <nav class="nav-center" id="navCenter">
-        <a href="#apps" class="nav-link active">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Dashboard
-        </a>
-        <a href="#apps" class="nav-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6"/></svg>
-          Apps
-        </a>
-        <a href="#hub" class="nav-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          Pulse Hub
-        </a>
-        <a href="#contact" class="nav-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
-          Docs
-        </a>
+        <a href="#apps" class="nav-link active">Dashboard</a>
+        <a href="#apps" class="nav-link">Apps</a>
+        <a href="#hub" class="nav-link">Pulse Hub</a>
       </nav>
 
       <div class="nav-actions" id="navActions">
         <a href="https://play.google.com/store" target="_blank" rel="noopener" class="btn-ghost">Google Play</a>
-        <button class="btn-gold" id="openContactBtn">Get Started</button>
+        <a href="#hub" class="btn-gold">Get Started</a>
       </div>
     </header>
 
-    <!-- Main Body -->
     <main class="shell-body">
-
-      <!-- Hero Section -->
+      <!-- Hero -->
       <section class="hero">
-        <h1>CheckMyPulse</h1>
-        <div class="tagline">The Heartbeat of Everyday Devs.</div>
-        <p class="subtext">
-          Born December 5, 2026 from the thrill of the first build.<br>
-          We make apps that feel alive.
-        </p>
+        <svg class="hero-wave" viewBox="0 0 900 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c93829" stop-opacity="0"/>
+              <stop offset="15%" stop-color="#e5533d" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#f4b860" stop-opacity="0.65"/>
+              <stop offset="85%" stop-color="#e5533d" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#c93829" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,65 L120,65 L150,42 L175,92 L205,15 L235,105 L260,48 L285,72 L310,65 L590,65 L615,44 L640,94 L670,14 L700,104 L725,45 L750,74 L775,65 L900,65" />
+        </svg>
+
+        <div class="hero-content">
+          <h1>CheckMyPulse</h1>
+          <div class="tagline">The Heartbeat of Everyday Devs.</div>
+          <p class="subtext">
+            Born December 5, 2026 from the thrill of the first build.<br>
+            We make apps that feel alive.
+          </p>
+        </div>
       </section>
 
       <!-- 3 Featured Apps -->
       <section class="apps-grid" id="apps">
-
         <!-- Card 1: DealPulse -->
         <article class="app-card featured">
           <div class="preview-stage">
@@ -749,4 +578,118 @@
               </div>
               <div class="mini-phone center">
                 <div class="mini-phone-notch"></div>
- 
+                <div class="phone-header"><span>DealPulse</span><span>9:41</span></div>
+                <div class="phone-search">Search deals...</div>
+                <div class="deal-row">
+                  <div class="deal-thumb"></div>
+                  <div class="deal-meta"><div class="deal-line"></div><div class="deal-line short"></div></div>
+                  <div class="deal-pill">-40%</div>
+                </div>
+                <div class="deal-row">
+                  <div class="deal-thumb" style="background:linear-gradient(135deg,#ffd089,#e11d48);"></div>
+                  <div class="deal-meta"><div class="deal-line"></div><div class="deal-line short"></div></div>
+                  <div class="deal-pill">$12</div>
+                </div>
+                <div class="deal-row">
+                  <div class="deal-thumb" style="background:linear-gradient(135deg,#f4b860,#2563eb);"></div>
+                  <div class="deal-meta"><div class="deal-line"></div><div class="deal-line short"></div></div>
+                  <div class="deal-pill">Hot</div>
+                </div>
+              </div>
+              <div class="mini-phone">
+                <div class="mini-phone-notch"></div>
+                <div class="deal-row"><div class="deal-thumb" style="background:linear-gradient(135deg,#ffd089,#7c2d12);"></div><div class="deal-pill">New</div></div>
+                <div class="deal-row"><div class="deal-thumb"></div><div class="deal-pill">$9</div></div>
+                <div class="deal-row"><div class="deal-thumb"></div><div class="deal-pill">Top</div></div>
+              </div>
+            </div>
+          </div>
+          <h3>DealPulse</h3>
+          <div class="app-subtitle">Smart Social Shopping</div>
+          <p class="app-desc">Shopping and saving put on autopilot, complete with community finds and live deal tracking.</p>
+        </article>
+
+        <!-- Card 2: MusicPulse -->
+        <article class="app-card">
+          <div class="preview-stage">
+            <div class="music-stage">
+              <div class="win-dots">
+                <span class="win-dot r"></span>
+                <span class="win-dot y"></span>
+                <span class="win-dot g"></span>
+              </div>
+              <div class="music-body">
+                <div class="album-disc">♪</div>
+                <div class="eq-bars">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>MusicPulse</h3>
+          <div class="app-subtitle">Visualization Redefined</div>
+          <p class="app-desc">Turn your favorite tracks into living, reactive visuals that pulse to every beat.</p>
+        </article>
+
+        <!-- Card 3: PicturePulse -->
+        <article class="app-card">
+          <div class="preview-stage">
+            <div class="photo-grid">
+              <div class="photo-tile"></div>
+              <div class="photo-tile t2"></div>
+              <div class="photo-tile t3"></div>
+              <div class="photo-tile t4"></div>
+            </div>
+          </div>
+          <h3>PicturePulse</h3>
+          <div class="app-subtitle">Custom Album Crafting</div>
+          <p class="app-desc">Fully customizable photo albums designed to make every memory feel distinctly yours.</p>
+        </article>
+      </section>
+
+      <!-- Pulse Hub -->
+      <section id="hub">
+        <div class="hub-header">
+          <h2>Lost in Learning</h2>
+          <p>A down-to-earth hangout for everyday builders who create for the joy of it.</p>
+        </div>
+        <div class="hub-grid">
+          <div class="hub-card">
+            <h3>Rabbit Holes</h3>
+            <p>Late-night research threads, app tinkering logs, and breakthroughs worth sharing.</p>
+          </div>
+          <div class="hub-card">
+            <h3>Zero Ego</h3>
+            <p>Whether you're on your first build or your tenth, everyone is here to enjoy the ride.</p>
+          </div>
+          <div class="hub-card">
+            <h3>Give It a Pulse</h3>
+            <p>We take the everyday apps people already love and bring them back to life.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell-footer">
+      <span>© 2026 CheckMyPulse · Est. December 5, 2026</span>
+      <span>Built for fun, curiosity &amp; everyday devs</span>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('navCenter');
+    const actions = document.getElementById('navActions');
+    btn.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      actions.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
