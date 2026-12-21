@@ -3,30 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SecondPulse | Google Developer Organization</title>
-  <meta name="description" content="SecondPulse is an independent Google Developer organization building reliable, user-focused Android applications and digital tools." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <meta name="google-site-verification" content="ENARbD1Wk8i0n8565ZIqRt9-GRUL5I0cos8C9rSz_BM" />
+  <title>SecondPulse — The Heartbeat of Everyday Apps</title>
+  <meta name="description" content="SecondPulse — Born Dec 5, 2026 from the thrill of the first build. We make everyday apps feel alive." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-subtle: #f8fafc;
-      --surface-dark: #090d16;
-      --surface-card: #ffffff;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --border: #e2e8f0;
+      --bg-base: #110f0e;
+      --bg-panel: #191614;
+      --bg-card: #1f1c1a;
+      --bg-card-hover: #26221f;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-amber: rgba(244, 180, 89, 0.45);
+      --amber: #f4b459;
+      --amber-bright: #ffcb7d;
+      --amber-deep: #d98b2b;
+      --crimson-glow: rgba(196, 52, 34, 0.22);
+      --text-main: #f6f2ed;
+      --text-muted: #a9a098;
       --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+      --radius-md: 14px;
     }
 
     * {
@@ -40,135 +38,929 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
+    /* Ambient warm background glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px 420px at 0% 45%, var(--crimson-glow), transparent 70%),
+        radial-gradient(600px 420px at 100% 45%, var(--crimson-glow), transparent 70%),
+        radial-gradient(700px 360px at 50% 0%, rgba(244, 180, 89, 0.12), transparent 65%);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    /* Decorative side pulse waves (desktop only, never causes overflow) */
+    .side-wave {
+      position: fixed;
+      top: 42%;
+      transform: translateY(-50%);
+      width: 140px;
+      height: 180px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      display: none;
+    }
+    .side-wave.left { left: 0; }
+    .side-wave.right { right: 0; transform: translateY(-50%) scaleX(-1); }
+
+    @media (min-width: 1320px) {
+      .side-wave { display: block; }
     }
 
-    .container {
+    /* Main trimmed frame */
+    .page-shell {
+      position: relative;
+      z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px 48px;
     }
 
-    /* Navbar */
+    /* Navigation */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.88);
+      z-index: 20;
+      background: rgba(17, 15, 14, 0.86);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 0 -20px 36px;
+      padding: 14px 20px;
     }
 
-    .nav {
-      height: 72px;
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.2rem;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.05rem;
       letter-spacing: -0.02em;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    .brand svg {
+      width: 24px;
+      height: 24px;
+      color: var(--amber);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.95rem;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
       font-weight: 500;
-      color: var(--text-secondary);
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--amber-bright);
+      border-bottom-color: var(--amber);
     }
 
-    .btn {
+    .btn-porch {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
+      padding: 9px 18px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #ffcb7d 0%, #e79e3e 100%);
+      color: #1a1208;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(244, 180, 89, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      white-space: nowrap;
     }
 
-    .btn-primary {
-      background: var(--surface-dark);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: #1e293b;
+    .btn-porch:hover {
       transform: translateY(-1px);
-    }
-
-    .btn-accent {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-accent:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-      border-color: #cbd5e1;
-    }
-
-    .mobile-btn {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--text);
+      filter: brightness(1.06);
+      box-shadow: 0 6px 22px rgba(244, 180, 89, 0.38);
     }
 
     /* Hero */
     .hero {
-      padding: 96px 0 84px;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.08), transparent 40%),
-        radial-gradient(circle at 15
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+      padding-top: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 .accent {
+      color: var(--amber-bright);
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero .subcopy {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Apps Grid (2x2 for 4 apps) */
+    .apps-section {
+      scroll-margin-top: 84px;
+      margin-bottom: 52px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(180deg, #24201d 0%, #191614 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .app-card.featured {
+      border-color: var(--border-amber);
+      box-shadow: 0 0 26px rgba(244, 180, 89, 0.12);
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+      box-shadow: 0 12px 32px rgba(244, 180, 89, 0.18);
+    }
+
+    /* Visual mockup area inside each app card */
+    .card-visual {
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(244, 180, 89, 0.16), #161311 75%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* DealPulse Phone Fan Mockup */
+    .phones-fan {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mini-phone {
+      width: 76px;
+      height: 136px;
+      border-radius: 12px;
+      border: 2px solid #2b2725;
+      background: #f5f3f0;
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .mini-phone.center {
+      width: 86px;
+      height: 152px;
+      z-index: 2;
+      transform: translateY(-4px);
+    }
+
+    .mini-phone.left { transform: rotate(-6deg) translateX(8px); opacity: 0.92; }
+    .mini-phone.right { transform: rotate(6deg) translateX(-8px); opacity: 0.92; }
+
+    .mini-phone .bar {
+      height: 6px;
+      border-radius: 3px;
+      background: #d9d3cb;
+      width: 65%;
+    }
+
+    .mini-phone .deal-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .mini-phone .deal-tile {
+      border-radius: 5px;
+      background: #e7dfd5;
+      position: relative;
+    }
+
+    .mini-phone .deal-tile::after {
+      content: "";
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      right: 10px;
+      height: 4px;
+      border-radius: 2px;
+      background: #e09132;
+    }
+
+    /* MusicPulse Studio Mockup */
+    .music-ui {
+      width: 100%;
+      max-width: 340px;
+      height: 146px;
+      border-radius: 11px;
+      background: #141214;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .music-disc {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: conic-gradient(#f4b459, #d9534f, #6a5acd, #38b2ac, #f4b459);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(244, 180, 89, 0.3);
+    }
+
+    .music-disc span {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #141214;
+      color: var(--amber-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 4px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 100%;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #ffcb7d 0%, #e06b4f 55%, #6e45a5 100%);
+    }
+
+    /* PicturePulse Photo Phones Mockup */
+    .mini-phone.dark {
+      background: #161414;
+      border-color: #35302d;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .photo-tile {
+      border-radius: 5px;
+      background: linear-gradient(135deg, #d88d4a, #7d4233);
+    }
+
+    .photo-tile.t2 { background: linear-gradient(135deg, #f3c485, #a96943); }
+    .photo-tile.t3 { background: linear-gradient(135deg, #5e6d7a, #2c353d); }
+    .photo-tile.t4 { background: linear-gradient(135deg, #c96f53, #4a2822); }
+
+    /* ChillPulse Arcade & Coloring Lounge Mockup */
+    .chill-visual {
+      background: radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.2), rgba(244, 180, 89, 0.08) 45%, #141216 80%);
+    }
+
+    .chill-ui {
+      width: 100%;
+      max-width: 340px;
+      height: 146px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chill-tile {
+      border-radius: 12px;
+      background: #151319;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
+    }
+
+    .arcade-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .arcade-grid span {
+      height: 14px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .arcade-grid span.lit-a { background: #f4b459; box-shadow: 0 0 8px rgba(244, 180, 89, 0.6); }
+    .arcade-grid span.lit-b { background: #a855f7; box-shadow: 0 0 8px rgba(168, 85, 247, 0.6); }
+    .arcade-grid span.lit-c { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+
+    .arcade-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dpad {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 180, 89, 0.35);
+    }
+
+    .ab-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .ab-btns i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f4b459;
+      display: block;
+    }
+
+    .ab-btns i:last-child {
+      background: #ec4899;
+    }
+
+    .coloring-canvas {
+      height: 74px;
+      border-radius: 8px;
+      background: conic-gradient(from 45deg, #f4b459, #ec4899, #8b5cf6, #38bdf8, #f4b459);
+      opacity: 0.88;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coloring-canvas::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 2px solid rgba(20, 18, 22, 0.75);
+      box-shadow: inset 0 0 0 8px rgba(20, 18, 22, 0.25);
+    }
+
+    .swatch-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .swatch-row span {
+      height: 12px;
+      flex: 1;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-body h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .play-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--amber-bright);
+      background: rgba(244, 180, 89, 0.12);
+      border: 1px solid rgba(244, 180, 89, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .coming-soon-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* The Pulse Hub */
+    .hub-section {
+      scroll-margin-top: 84px;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .hub-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hub-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-amber);
+      background: var(--bg-card-hover);
+    }
+
+    .hub-icon {
+      width: 34px;
+      height: 34px;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .hub-card h3 {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .hub-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    /* Story / Organization & Email Footer */
+    .story-section {
+      scroll-margin-top: 84px;
+      background: linear-gradient(180deg, rgba(31, 28, 26, 0.9), rgba(20, 18, 17, 0.95));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .story-copy {
+      max-width: 560px;
+    }
+
+    .story-copy h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--amber-bright);
+    }
+
+    .story-copy p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .email-link {
+      color: var(--amber-bright);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-bottom: 1px dashed rgba(244, 180, 89, 0.5);
+      padding-bottom: 2px;
+    }
+
+    .email-link:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: #7c746d;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        margin-bottom: 24px;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .apps-grid,
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-actions {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Left & Right Pulse Wave Accents -->
+  <svg class="side-wave left" viewBox="0 0 140 180" fill="none" aria-hidden="true">
+    <path d="M0 100 H28 L42 62 L58 145 L78 24 L96 132 L110 92 H140" stroke="#c93b2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <svg class="side-wave right" viewBox="0 0 140 180" fill="none" aria-hidden="true">
+    <path d="M0 100 H28 L42 62 L58 145 L78 24 L96 132 L110 92 H140" stroke="#c93b2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+
+  <div class="page-shell">
+    <!-- Top Navigation -->
+    <header>
+      <div class="nav-inner">
+        <a href="#top" class="brand">
+          <svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12h5l3-8 4 16 3-11 2 3h7" />
+          </svg>
+          <span>SecondPulse</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#apps" class="active">Apps</a></li>
+          <li><a href="#hub">The Hub</a></li>
+          <li><a href="#rabbit-holes">Rabbit Holes</a></li>
+          <li><a href="#organization">Story</a></li>
+        </ul>
+
+        <a href="mailto:CWBrooks85@gmail.com?subject=Join%20the%20SecondPulse%20Porch" class="btn-porch">
+          Join the Porch
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero">
+        <h1>Second<span class="accent">Pulse</span></h1>
+        <p class="tagline">The Heartbeat of Everyday Apps.</p>
+        <p class="subcopy">
+          Born Dec 5, 2026 from the thrill of the first build. We make everyday apps feel alive.
+        </p>
+      </section>
+
+      <!-- Apps Grid -->
+      <section id="apps" class="apps-section" aria-label="SecondPulse Apps">
+        <div class="apps-grid">
+          <!-- DealPulse -->
+          <a
+            href="https://play.google.com/store/apps/details?id=com.aistudio.dealpulse.kvnxrm"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="app-card featured"
+          >
+            <div class="card-visual" aria-hidden="true">
+              <div class="phones-fan">
+                <div class="mini-phone left">
+                  <div class="bar"></div>
+                  <div class="deal-row">
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                  </div>
+                </div>
+                <div class="mini-phone center">
+                  <div class="bar"></div>
+                  <div class="deal-row">
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                  </div>
+                </div>
+                <div class="mini-phone right">
+                  <div class="bar"></div>
+                  <div class="deal-row">
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                    <div class="deal-tile"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h2>DealPulse</h2>
+                <p>Smart Social Shopping</p>
+              </div>
+              <span class="play-badge">Google Play &#8599;</span>
+            </div>
+          </a>
+
+          <!-- MusicPulse -->
+          <a
+            href="https://play.google.com/store/apps/details?id=com.aistudio.musicpulse.vkrqzm"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="app-card featured"
+          >
+            <div class="card-visual" aria-hidden="true">
+              <div class="music-ui">
+                <div class="music-disc"><span>&#9835;</span></div>
+                <div class="eq-bars">
+                  <i style="height: 36%"></i>
+                  <i style="height: 68%"></i>
+                  <i style="height: 48%"></i>
+                  <i style="height: 92%"></i>
+                  <i style="height: 62%"></i>
+                  <i style="height: 84%"></i>
+                  <i style="height: 42%"></i>
+                  <i style="height: 74%"></i>
+                  <i style="height: 50%"></i>
+                  <i style="height: 88%"></i>
+                  <i style="height: 34%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h2>MusicPulse</h2>
+                <p>Expressive Living Audio</p>
+              </div>
+              <span class="play-badge">Google Play &#8599;</span>
+            </div>
+          </a>
+
+          <!-- PicturePulse -->
+          <a
+            href="https://play.google.com/store/apps/details?id=com.aistudio.picturepulse.krmvqz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="app-card"
+          >
+            <div class="card-visual" aria-hidden="true">
+              <div class="phones-fan">
+                <div class="mini-phone dark left">
+                  <div class="photo-grid">
+                    <div class="photo-tile"></div>
+                    <div class="photo-tile t2"></div>
+                    <div class="photo-tile t3"></div>
+                    <div class="photo-tile t4"></div>
+                  </div>
+                </div>
+                <div class="mini-phone dark center">
+                  <div class="photo-grid">
+                    <div class="photo-tile t2"></div>
+                    <div class="photo-tile t4"></div>
+                    <div class="photo-tile"></div>
+                    <div class="photo-tile t3"></div>
+                  </div>
+                </div>
+                <div class="mini-phone dark right">
+                  <div class="photo-grid">
+                    <div class="photo-tile t3"></div>
+                    <div class="photo-tile"></div>
+                    <div class="photo-tile t2"></div>
+                    <div class="photo-tile t4"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h2>PicturePulse</h2>
+                <p>Custom Photo Studio</p>
+              </div>
+              <span class="play-badge">Google Play &#8599;</span>
+            </div>
+          </a>
+
+          <!-- ChillPulse -->
+          <a
+            href="mailto:CWBrooks85@gmail.com?subject=ChillPulse%20Early%20Access%20%26%20Updates"
+            class="app-card"
+          >
+            <div class="card-visual chill-visual" aria-hidden="true">
+              <div class="chill-ui">
+                <div class="chill-tile">
+                  <div class="arcade-grid">
+                    <span class="lit-b"></span><span></span><span class="lit-a"></span><span></span>
+                    <span></span><span class="lit-c"></span><span class="lit-a"></span><span class="lit-b"></span>
+                    <span class="lit-a"></span><span class="lit-b"></span><span></span><span class="lit-c"></span>
+                  </div>
+                  <div class="arcade-controls">
+                    <div class="dpad"></div>
+                    <div class="ab-btns"><i></i><i></i></div>
+                  </div>
+                </div>
+                <div class="chill-tile">
+                  <div class="coloring-canvas"></div>
+                  <div class="swatch-row">
+                    <span style="background: #f4b459;"></span>
+                    <span style="background: #ec4899;"></span>
+                    <span style="background: #a855f7;"></span>
+                    <span style="background: #38bdf8;"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h2>ChillPulse</h2>
+                <p>Classic Arcade Games, Coloring &amp; Relaxing Activities</p>
+              </div>
+              <span class="coming-soon-badge">Coming Soon</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- The Pulse Hub -->
+      <section id="hub" class="hub-section" aria-label="The Pulse Hub">
+        <h2 class="section-title">The Pulse Hub</h2>
+        <div class="hub-grid">
+          <a
+            href="mailto:CWBrooks85@gmail.com?subject=SecondPulse%20Community%20Story"
+            class="hub-card"
+          >
+            <svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <h3>Community Stories</h3>
+            <p>Share how you use SecondPulse apps or send in your own build story.</p>
+          </a>
+
+          <a
+            id="rabbit-holes"
+            href="mailto:CWBrooks85@gmail.com?subject=SecondPulse%20Rabbit-Hole%20Thread"
+            class="hub-card"
+          >
+            <svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+              <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+            </svg>
+            <h3>Rabbit-Hole Threads</h3>
+            <p>Late-night tech curiosity, prototypes, and ideas worth chasing.</p>
+          </a>
+
+          <a
+            href="mailto:CWBrooks85@gmail.com?subject=SecondPulse%20Open%20Lounge"
+            class="hub-card"
+          >
+            <svg class="hub-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <h3>Open Lounge Rooms</h3>
+            <p>Pull up a chair on the porch—feedback, requests, and casual chat.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- Story / Organization & Email Contact -->
+      <section id="organization" class="story-section" aria-label="Our Story and Contact">
+        <div class="story-copy">
+          <h2>Our Story — SecondPulse</h2>
+          <p>
+            Started on December 5, 2026 out of pure curiosity and late-night learning rabbit holes, SecondPulse is an inviting corner of the web dedicated to reviving everyday apps with personality and craft.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:CWBrooks85@gmail.com" class="btn-porch">Email SecondPulse</a>
+          <a href="mailto:CWBrooks85@gmail.com" class="email-link">CWBrooks85@gmail.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 SecondPulse &bull; Built with curiosity.
+    </footer>
+  </div>
+</body>
+</html>
