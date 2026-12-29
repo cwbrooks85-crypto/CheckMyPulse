@@ -3,213 +3,223 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SecondPulse — Bringing Everyday Android Apps to Life with a Heartbeat</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>SecondPulse — Apps... With a PULSE!</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
-    window.addEventListener('DOMContentLoaded', () => {
-      if (!window.location.hash || window.location.hash === '#top') window.scrollTo(0, 0);
-    });
-  </script>
 </head>
-<body id="top">
-  <canvas id="pulseCanvas"></canvas>
+<body>
+  <div class="ambient-backdrop"></div>
+  <div class="page-shockwave" id="pageShockwave"></div>
 
-  <header>
-    <div class="container nav">
-      <a href="index.html#top" class="brand">
-        <div class="emblem">
-          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-            <path d="M2 17h6l3-8 4 14 4-11 3 5h8" stroke="#ff3b5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="19" y="13" fill="#e5b96b" font-size="10" font-weight="800" font-family="sans-serif">P</text>
-          </svg>
-        </div>
-        <div>SecondPulse<span class="brand-sub">...with a PULSE</span></div>
-      </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#apps">Apps</a>
-        <a href="hub.html">The Pulse Hub</a>
-        <a href="#organization">Our Story</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="hub.html#join" class="btn btn-pulse" style="padding: 8px 16px; min-height: 40px;">Join the Porch</a>
-      </nav>
-      <button class="mobile-toggle" id="menuBtn" aria-label="Menu">☰</button>
-    </div>
-  </header>
+  <div class="page-shell" id="pageShell">
+    <header>
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="rgba(18,13,5,0.15)"/>
+              <polyline points="4 13 8 13 10 9 13 16 15 12 20 12"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">SecondPulse</span>
+            <span class="brand-sub">Apps... With a PULSE!</span>
+          </div>
+        </a>
 
-  <section class="hero">
-    <div class="container">
-      <div class="pill">● Born Dec 5, 2026 • Tactile Android Studio</div>
-      <h1>SecondPulse — <span>The Heartbeat</span> of Everyday Apps.</h1>
-      <p class="motto serif">"Bringing everyday Android apps to life with a heartbeat."</p>
-      <p class="hero-desc">
-        We craft living, breathing, tactile Android heirlooms—fusing linen-grain textures, metallic foil personalization, reactive audio/motion, and crisp haptics so every feature feels like a standalone flagship app.
-      </p>
-      <div class="actions">
-        <a href="#apps" class="btn btn-pulse">Explore the Pulse Suite</a>
-        <a href="hub.html" class="btn btn-foil">Visit the Pulse Hub →</a>
-      </div>
-    </div>
-  </section>
+        <nav class="nav-links">
+          <a href="#apps">Apps</a>
+          <a href="#hub">The Pulse Hub</a>
+          <a href="#story">Our Story</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
 
-  <section id="apps">
-    <div class="container">
-      <div class="section-head">
-        <h2>The SecondPulse App Suite</h2>
-        <p>Every app is engineered with tactile materiality, zero-permission SAF storage, and 1-of-1 Style DNA personalization.</p>
-      </div>
-
-      <div class="grid-2">
-        <!-- MusicPulse -->
-        <article class="card">
-          <div>
-            <span class="card-tag">Flagship Audio &amp; Visual Studio</span>
-            <h3>♫ MusicPulse</h3>
-            <p>Expressive living audio featuring zero-lag FFT frequency capture, a 4-layer beat-reactive visualizer stack, dynamic album-art ambient auras, PulseCut timeline choreography, AI Vibe Director, and smart SAF `.m3u` storage.</p>
-          </div>
-          <div class="card-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.aistudio.musicpulse.vkrqzm" target="_blank" rel="noopener" class="btn btn-play">Get MusicPulse on Google Play ↗</a>
-            <a href="musicpulse.html" class="btn btn-foil">MusicPulse Site →</a>
-          </div>
-        </article>
-
-        <!-- PicturePulse -->
-        <article class="card">
-          <div>
-            <span class="card-tag">Tactile Photo Heirloom Studio</span>
-            <h3>🖼 PicturePulse</h3>
-            <p>A custom photo studio crafted like a physical keepsake—complete with Polaroid development rituals, die-cut sticker borders, metallic foil signatures, 3D tilt depth, and shareable Style DNA presets.</p>
-          </div>
-          <div class="card-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.aistudio.picturepulse.krmvqz" target="_blank" rel="noopener" class="btn btn-play">Get PicturePulse on Google Play ↗</a>
-            <a href="picturepulse.html" class="btn btn-foil">PicturePulse Site →</a>
-          </div>
-        </article>
-
-        <!-- ChillPulse -->
-        <article class="card">
-          <div>
-            <span class="card-tag">Flagship Arcade &amp; Cozy Studio</span>
-            <h3>✦ ChillPulse</h3>
-            <p>Standalone-quality arcade games, coloring studio, cross-stitch canvas, and relaxing activities wrapped in heirloom page turns, wax seal rituals, atmospheric particle weather, and tactile haptics.</p>
-          </div>
-          <div class="card-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.aistudio.chillpulse.spvkmq" target="_blank" rel="noopener" class="btn btn-play">Get ChillPulse on Google Play ↗</a>
-            <a href="chillpulse.html" class="btn btn-foil">ChillPulse Site →</a>
-          </div>
-        </article>
-
-        <!-- DealPulse -->
-        <article class="card">
-          <div>
-            <span class="card-tag">Smart Social Shopping</span>
-            <h3>⚡ DealPulse</h3>
-            <p>Smart social shopping rebuilt with a heartbeat—curated price drops, tactile deal cards, porch-style community sharing, Style DNA themes, and distraction-free zero-clutter browsing.</p>
-          </div>
-          <div class="card-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.aistudio.dealpulse.kvnxrm" target="_blank" rel="noopener" class="btn btn-play">Get DealPulse on Google Play ↗</a>
-            <a href="dealpulse.html" class="btn btn-foil">DealPulse Site →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="hub">
-    <div class="container">
-      <div class="section-head">
-        <h2>The Pulse Hub</h2>
-        <p>Pull up a chair on the porch—connect with fellow tinkerers, share Style DNA strings, and chase curiosity.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div>
-            <span class="card-tag">Community</span>
-            <h3>Community Stories</h3>
-            <p>Share how you use SecondPulse apps, swap your <span class="mono">PULSE-DNA|...</span> presets, or send in your own build story.</p>
-          </div>
-          <a href="hub.html#stories" class="btn btn-foil">Open Community Stories →</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="card-tag">Deep Dives</span>
-            <h3>Rabbit-Hole Threads</h3>
-            <p>Late-night tech curiosity, audio DSP experiments, tactile UI prototypes, and creative ideas worth chasing.</p>
-          </div>
-          <a href="hub.html#rabbit-holes" class="btn btn-foil">Explore Rabbit Holes →</a>
-        </div>
-        <div class="card">
-          <div>
-            <span class="card-tag">Live Porch</span>
-            <h3>Open Lounge Rooms</h3>
-            <p>Pull up a chair on the porch—app feedback, feature requests, Easter egg hunts, and casual developer chat.</p>
-          </div>
-          <a href="hub.html#lounge" class="btn btn-foil">Enter Open Lounge →</a>
+        <div class="nav-actions">
+          <button class="audio-toggle-btn" id="audioToggleBtn" onclick="toggleAudio()" title="Toggle Heartbeat Audio">
+            🔊 Audio ON
+          </button>
+          <span class="pill-badge" id="navBpmBadge">72 BPM</span>
+          <button class="btn-porch" onclick="registerUserTap()">Join the Porch</button>
         </div>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <section id="organization">
-    <div class="container">
-      <div class="story-box">
-        <div>
-          <span class="card-tag">Google Developer Organization</span>
-          <h2 style="font-size: 1.9rem; margin-bottom: 12px;">Our Story — SecondPulse</h2>
-          <p style="color: var(--muted); margin-bottom: 22px;">
-            Started on December 5, 2026 out of pure curiosity and late-night learning rabbit holes, SecondPulse rebels against cold, flat software by giving everyday Android apps tactile craft, sound, haptics, and soul.
-          </p>
-          <div class="actions">
-            <a href="hub.html#join" class="btn btn-pulse">Join the SecondPulse Porch</a>
-            <a href="privacy.html" class="btn btn-foil">Privacy Policy</a>
+    <main>
+      <section class="hero-section">
+        <canvas id="heroEkgCanvas"></canvas>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>
+              <span class="gold-accent">SecondPulse —</span><br>
+              The Heartbeat of Everyday Apps.
+            </h1>
+            <p>Bringing everyday Android apps to life with a heartbeat. Tap the pulse module to sync the entire page and audio to your rhythm.</p>
+            <div class="hero-ctas">
+              <a href="#apps" class="btn-primary">Explore the Pulse Suite</a>
+              <a href="#hub" class="btn-secondary">Visit the Pulse Hub →</a>
+            </div>
+          </div>
+
+          <div class="heirloom-card">
+            <span class="rivet tl"></span>
+            <span class="rivet tr"></span>
+            <span class="rivet bl"></span>
+            <span class="rivet br"></span>
+
+            <div class="card-header">
+              <div class="card-kicker">OBSIDIAN NEON HEIRLOOM</div>
+              <div class="card-title">♥ SecondPulse</div>
+              <div class="card-subpill" id="rateModePill">RESTING SINUS • 1.0x SPEED</div>
+            </div>
+
+            <div class="ekg-screen-bezel">
+              <div class="ekg-screen">
+                <canvas id="cardEkgCanvas"></canvas>
+                <div class="telemetry-overlay">
+                  <span class="bpm-readout" id="bpmDisplay">72 BPM</span>
+                  <span class="sync-status" id="syncDisplay">TAP FASTER TO ACCELERATE</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="pulse-trigger-btn" id="tapPulseBtn" onpointerdown="registerUserTap()">
+              TAP TO FEEL PULSE
+            </button>
+
+            <div class="card-footer-note">
+              <strong>LIVE BIOMETRIC PAGE &amp; AUDIO SYNC</strong>
+              <span>Every tap triggers a lub-dub heartbeat, full-page shockwave, and accelerates all EKG waveforms.</span>
+            </div>
           </div>
         </div>
-        <div>
-          <div class="meta-card"><small>Organization Name</small><strong>SecondPulse</strong></div>
-          <div class="meta-card"><small>Official Email</small><a href="mailto:checkmypulse405@gmail.com" class="mono" style="color: var(--cyan);">checkmypulse405@gmail.com</a></div>
-          <div class="meta-card"><small>Brand Motto</small><span>Bringing everyday Android apps to life with a heartbeat.</span></div>
+      </section>
+
+      <section class="suite-section" id="apps">
+        <div class="container">
+          <div class="section-divider">
+            <h2>The SecondPulse App Suite</h2>
+          </div>
+
+          <div class="suite-stage">
+            <canvas id="suiteLinkEkgCanvas"></canvas>
+
+            <div class="app-grid">
+              <button type="button" class="app-box app-music" onclick="openAppModal('music')">
+                <span class="rivet tl"></span><span class="rivet tr"></span>
+                <span class="rivet bl"></span><span class="rivet br"></span>
+                <div class="medallion">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="3" stroke="#ec4899" />
+                    <path d="M12 3a9 9 0 0 1 9 9" stroke="#e8be70" />
+                  </svg>
+                </div>
+                <h3>MusicPulse</h3>
+                <p>Audio visualizer &amp; live FFT waveform telemetry</p>
+                <span class="card-inspect-hint">Inspect Module →</span>
+              </button>
+
+              <button type="button" class="app-box app-picture" onclick="openAppModal('picture')">
+                <span class="rivet tl"></span><span class="rivet tr"></span>
+                <span class="rivet bl"></span><span class="rivet br"></span>
+                <div class="medallion">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="4" stroke="#e8be70" />
+                    <line x1="12" y1="3" x2="15" y2="9" stroke="#22d3ee" />
+                    <line x1="21" y1="12" x2="15" y2="15" stroke="#22d3ee" />
+                  </svg>
+                </div>
+                <h3>PicturePulse</h3>
+                <p>Camera lens &amp; photo gallery heartbeat</p>
+                <span class="card-inspect-hint">Inspect Module →</span>
+              </button>
+
+              <button type="button" class="app-box app-chill" onclick="openAppModal('chill')">
+                <span class="rivet tl"></span><span class="rivet tr"></span>
+                <span class="rivet bl"></span><span class="rivet br"></span>
+                <div class="medallion">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#f4a4b8" stroke-width="2">
+                    <path d="M12 4c2.5 3.5 2.5 7.5 0 11-2.5-3.5-2.5-7.5 0-11z" fill="rgba(244,164,184,0.2)"/>
+                    <path d="M5 11c3.5 0 6.5 2 7 5-3.5 0-6.5-2-7-5z" stroke="#c084fc"/>
+                    <path d="M19 11c-3.5 0-6.5 2-7 5 3.5 0 6.5-2 7-5z" stroke="#c084fc"/>
+                  </svg>
+                </div>
+                <h3>ChillPulse</h3>
+                <p>Relaxing ambient &amp; mindful breathing pulse</p>
+                <span class="card-inspect-hint">Inspect Module →</span>
+              </button>
+
+              <button type="button" class="app-box app-deal" onclick="openAppModal('deal')">
+                <span class="rivet tl"></span><span class="rivet tr"></span>
+                <span class="rivet bl"></span><span class="rivet br"></span>
+                <div class="medallion">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                    <polyline points="11 7 9 11 13 11 11 15" stroke="#e8be70"/>
+                  </svg>
+                </div>
+                <h3>DealPulse</h3>
+                <p>Shopping pulse &amp; dynamic price tracking</p>
+                <span class="card-inspect-hint">Inspect Module →</span>
+              </button>
+            </div>
+          </div>
+
+          <a href="#hub" class="pulse-hub-bar" id="hub" onclick="registerUserTap()">
+            <div class="hub-left">
+              <div class="hub-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.2">
+                  <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/>
+                </svg>
+              </div>
+              <div class="hub-text">
+                <strong>The Pulse Hub</strong>
+                <span>Live telemetry stream connecting every SecondPulse app in real time.</span>
+              </div>
+            </div>
+            <div class="hub-right">
+              <canvas id="hubMiniCanvas"></canvas>
+              <span style="color: var(--gold); font-weight: 800;">›</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive App Preview Modal -->
+  <div class="modal-backdrop" id="appModalBackdrop" onclick="closeAppModal(event)">
+    <div class="modal-card" id="appModalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <span class="rivet tl"></span>
+      <span class="rivet tr"></span>
+      <span class="rivet bl"></span>
+      <span class="rivet br"></span>
+
+      <button class="modal-close" onclick="closeAppModal()" aria-label="Close Preview">✕</button>
+
+      <div class="modal-badge" id="modalBadge">ANDROID MODULE</div>
+      <h2 class="modal-title" id="modalTitle">MusicPulse</h2>
+      <p class="modal-tagline" id="modalTagline">Real-time FFT audio visualizer &amp; tactile rhythm engine.</p>
+
+      <div class="modal-telemetry-box">
+        <canvas id="modalWaveCanvas"></canvas>
+        <div class="modal-telemetry-meta">
+          <span id="modalMetricLeft">FFT BANDWIDTH: 20Hz – 20kHz</span>
+          <span id="modalMetricRight">HAPTIC SYNC: ACTIVE</span>
         </div>
       </div>
-    </div>
-  </section>
 
-  <footer>
-    <div class="container footer-row">
-      <p>© 2026 SecondPulse • Built with curiosity &amp; a heartbeat.</p>
-      <div class="actions">
-        <a href="#top">Back to Top ↑</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="mailto:checkmypulse405@gmail.com">checkmypulse405@gmail.com</a>
+      <ul class="modal-features" id="modalFeatures"></ul>
+
+      <div class="modal-actions">
+        <button class="pulse-trigger-btn" onpointerdown="registerUserTap()">
+          TEST MODULE PULSE ♥
+        </button>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <script>
-    document.getElementById('menuBtn').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('active');
-    });
-    document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
-      if (navigator.vibrate) navigator.vibrate(10);
-    }));
-    const c = document.getElementById('pulseCanvas'), ctx = c.getContext('2d');
-    const resize = () => { c.width = innerWidth; c.height = innerHeight; };
-    resize(); addEventListener('resize', resize);
-    const pts = Array.from({ length: 28 }, () => ({
-      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-      r: Math.random() * 2 + 0.8, vy: -Math.random() * 0.35 - 0.1,
-      col: Math.random() > 0.5 ? 'rgba(229,185,107,0.45)' : 'rgba(255,59,92,0.35)'
-    }));
-    (function draw() {
-      ctx.clearRect(0, 0, c.width, c.height);
-      pts.forEach(p => {
-        p.y += p.vy; if (p.y < -10) { p.y = c.height + 10; p.x = Math.random() * c.width; }
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.col; ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    })();
-  </script>
-</body>
-</html>
