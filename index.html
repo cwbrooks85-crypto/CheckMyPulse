@@ -11,23 +11,30 @@
 </head>
 <body>
 
-  <svg class="bg-ekg-layer" viewBox="0 0 1200 140" preserveAspectRatio="none">
-    <path d="M0 75 L340 75 L360 75 L372 30 L386 122 L400 18 L414 96 L426 75 L780 75 L796 36 L810 118 L824 22 L838 92 L850 75 L1200 75"
-          fill="none" stroke="url(#bgGrad)" stroke-width="2.2" />
+  <!-- Background Ambient EKG Line behind Hero -->
+  <svg class="bg-ekg-layer" viewBox="0 0 1400 180" preserveAspectRatio="none">
     <defs>
       <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.1" />
-        <stop offset="35%" stop-color="#22d3ee" stop-opacity="0.8" />
-        <stop offset="65%" stop-color="#ff3b5c" stop-opacity="0.85" />
-        <stop offset="100%" stop-color="#e8be70" stop-opacity="0.1" />
+        <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.05" />
+        <stop offset="52%" stop-color="#22d3ee" stop-opacity="0.75" />
+        <stop offset="76%" stop-color="#ff3b5c" stop-opacity="0.95" />
+        <stop offset="92%" stop-color="#e8be70" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#e8be70" stop-opacity="0.05" />
       </linearGradient>
     </defs>
+    <path d="M0 95 L720 95 L745 95 L760 45 L776 148 L792 22 L808 122 L822 95 L1180 95 L1196 52 L1212 142 L1228 28 L1244 115 L1258 95 L1400 95"
+          fill="none" stroke="url(#bgGrad)" stroke-width="2.6" />
   </svg>
 
   <div class="container">
     <header class="navbar">
       <a href="#" class="brand" onclick="triggerPulse(78, true); return false;">
-        <div class="brand-icon">♥</div>
+        <div class="brand-icon">
+          <svg viewBox="0 0 28 28" width="22" height="22">
+            <path d="M14 24.5C14 24.5 3.5 17.6 3.5 9.8C3.5 6.4 6.2 3.8 9.4 3.8C11.4 3.8 13.1 4.8 14 6.3C14.9 4.8 16.6 3.8 18.6 3.8C21.8 3.8 24.5 6.4 24.5 9.8C24.5 17.6 14 24.5 14 24.5Z" fill="#e8be70" fill-opacity="0.22" stroke="#e8be70" stroke-width="1.8"/>
+            <path d="M6 14h4l2-4 2.5 8 2-5.5 1.5 1.5h4" fill="none" stroke="#ff3b5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <strong>SecondPulse</strong>
           <span>LIFE WITH A PULSE</span>
@@ -51,7 +58,8 @@
       <div class="hero-copy">
         <h1>
           SecondPulse —
-          <span class="gold-title">The Heartbeat of Everyday Apps.</span>
+          <span>The Heartbeat of</span>
+          <span>Everyday Apps.</span>
         </h1>
         <p>Bringing everyday Android apps to life with a heartbeat.</p>
         <div class="hero-cta-row">
@@ -64,38 +72,47 @@
         </div>
       </div>
 
-      <div class="device-outer" id="deviceFrame">
-        <span class="rivet r-tl"></span>
-        <span class="rivet r-tr"></span>
-        <span class="rivet r-bl"></span>
-        <span class="rivet r-br"></span>
+      <div class="hero-device-stage">
+        <div class="device-outer" id="deviceFrame">
+          <span class="side-ear ear-left"></span>
+          <span class="side-ear ear-right"></span>
+          <span class="rivet r-tl"></span>
+          <span class="rivet r-tr"></span>
+          <span class="rivet r-bl"></span>
+          <span class="rivet r-br"></span>
 
-        <div class="device-inner">
-          <div class="device-kicker">OPTION 1 • OBSIDIAN HEIRLOOM</div>
-          <div class="device-title">
-            <span class="heart" id="deviceHeart">♥</span> SecondPulse
-          </div>
-          <div class="card-pill">PULSE-DNA</div>
+          <div class="device-inner">
+            <span class="corner-filigree cf-tl"></span>
+            <span class="corner-filigree cf-tr"></span>
+            <span class="corner-filigree cf-bl"></span>
+            <span class="corner-filigree cf-br"></span>
 
-          <div class="crt-monitor">
-            <div class="crt-grid"></div>
-            <div class="crt-scanline"></div>
-            <div class="canvas-wrap" id="canvasWrap">
-              <canvas id="heroEkgCanvas"></canvas>
+            <div class="device-kicker">OPTION 1 • OBSIDIAN HEIRLOOM</div>
+            <div class="device-title">
+              <span class="heart" id="deviceHeart">♥</span> SecondPulse
             </div>
-            <div class="crt-telemetry">
-              <span id="bpmReadout">BPM: 72 • SYNCED</span>
-              <span id="signalReadout">PHOSPHOR: LIVE</span>
+            <div class="card-pill">PULSE-DNA</div>
+
+            <div class="crt-monitor">
+              <div class="crt-grid"></div>
+              <div class="crt-scanline"></div>
+              <div class="canvas-wrap" id="canvasWrap">
+                <canvas id="heroEkgCanvas"></canvas>
+              </div>
+              <div class="crt-telemetry">
+                <span id="bpmReadout">BPM: 72 • SYNCED</span>
+                <span id="signalReadout">PHOSPHOR: LIVE</span>
+              </div>
             </div>
-          </div>
 
-          <button type="button" id="tapPulseBtn" class="tap-pulse-btn" onclick="manualBeat()">
-            TAP TO FEEL PULSE
-          </button>
+            <button type="button" id="tapPulseBtn" class="tap-pulse-btn" onclick="manualBeat()">
+              TAP TO FEEL PULSE
+            </button>
 
-          <div class="device-footer-label">OBSIDIAN NEON HEIRLOOM</div>
-          <div class="device-footer-desc">
-            Dark linen texture, brass rivets, crimson ECG heartbeat, and embossed gold foil controls.
+            <div class="device-footer-label">OBSIDIAN NEON HEIRLOOM</div>
+            <div class="device-footer-desc">
+              Dark linen texture, brass rivets, crimson ECG heartbeat, and embossed gold foil controls.
+            </div>
           </div>
         </div>
       </div>
@@ -105,87 +122,113 @@
       <span>THE SECONDPULSE APP SUITE</span>
     </div>
 
-    <section class="app-suite-grid">
-      <div class="app-bevel-card card-music" onclick="openAppModal('music')">
-        <div class="app-bevel-inner">
-          <div class="app-orb orb-music">
-            <div class="orb-music-core"></div>
+    <section class="suite-wrapper">
+      <!-- Continuous EKG trace passing across all 4 app cards -->
+      <svg class="suite-ekg-ribbon" viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="suiteWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.95"/>
+            <stop offset="32%" stop-color="#e8be70" stop-opacity="0.95"/>
+            <stop offset="66%" stop-color="#d946ef" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 48 L45 48 L58 18 L72 78 L86 12 L100 64 L112 48 L330 48 L344 22 L358 74 L372 15 L386 62 L398 48 L635 48 L650 20 L664 76 L678 14 L692 64 L705 48 L945 48 L960 18 L974 78 L988 12 L1002 64 L1015 48 L1200 48"
+              fill="none" stroke="url(#suiteWaveGrad)" stroke-width="2.5"/>
+      </svg>
+
+      <div class="app-suite-grid">
+        <!-- 1. MusicPulse -->
+        <div class="app-bevel-card card-music" onclick="openAppModal('music')">
+          <span class="side-ear ear-left"></span>
+          <span class="side-ear ear-right"></span>
+          <div class="app-bevel-inner">
+            <span class="corner-filigree cf-tl"></span>
+            <span class="corner-filigree cf-tr"></span>
+            <span class="corner-filigree cf-bl"></span>
+            <span class="corner-filigree cf-br"></span>
+
+            <div class="emblem-wrap">
+              <svg viewBox="0 0 90 90" width="76" height="76">
+                <defs>
+                  <radialGradient id="musicGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
+                    <stop offset="65%" stop-color="#d946ef" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="45" cy="45" r="42" fill="url(#musicGlow)"/>
+                <circle cx="45" cy="45" r="32" fill="#0b1220" stroke="#e8be70" stroke-width="2"/>
+                <circle cx="45" cy="45" r="25" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+                <circle cx="45" cy="45" r="18" fill="#101829" stroke="#ec4899" stroke-width="2"/>
+                <circle cx="45" cy="45" r="9" fill="#22d3ee"/>
+                <circle cx="45" cy="45" r="4" fill="#070a0f"/>
+              </svg>
+            </div>
+
+            <div class="app-card-copy">
+              <h3>MusicPulse</h3>
+              <p>Audio visualizer &amp; live FFT waveform</p>
+            </div>
+            <div class="card-bottom-glow glow-cyan"></div>
           </div>
-          <h3>MusicPulse</h3>
-          <p>Audio visualizer &amp; live FFT waveform</p>
-          <svg class="mini-app-ekg" viewBox="0 0 180 24">
-            <path d="M0 12h45l8-9 10 18 10-14 7 5h100" fill="none" stroke="#22d3ee" stroke-width="2"/>
-          </svg>
         </div>
-      </div>
 
-      <div class="app-bevel-card card-picture" onclick="openAppModal('picture')">
-        <div class="app-bevel-inner">
-          <div class="app-orb orb-picture">
-            <div class="orb-picture-core"></div>
+        <!-- 2. PicturePulse -->
+        <div class="app-bevel-card card-picture" onclick="openAppModal('picture')">
+          <span class="side-ear ear-left"></span>
+          <span class="side-ear ear-right"></span>
+          <div class="app-bevel-inner">
+            <span class="corner-filigree cf-tl"></span>
+            <span class="corner-filigree cf-tr"></span>
+            <span class="corner-filigree cf-bl"></span>
+            <span class="corner-filigree cf-br"></span>
+
+            <div class="emblem-wrap">
+              <svg viewBox="0 0 90 90" width="76" height="76">
+                <defs>
+                  <radialGradient id="lensGlow" cx="40%" cy="35%" r="55%">
+                    <stop offset="0%" stop-color="#ffe6a3"/>
+                    <stop offset="45%" stop-color="#d97706"/>
+                    <stop offset="100%" stop-color="#1e1508"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="45" cy="45" r="34" fill="#111521" stroke="#e8be70" stroke-width="2.5"/>
+                <circle cx="45" cy="45" r="26" fill="#090c14" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="45" cy="45" r="19" fill="url(#lensGlow)" stroke="#ffe1a3" stroke-width="1.5"/>
+                <circle cx="39" cy="39" r="5" fill="#ffffff" fill-opacity="0.65"/>
+              </svg>
+            </div>
+
+            <div class="app-card-copy">
+              <h3>PicturePulse</h3>
+              <p>Camera lens &amp; photo telemetry</p>
+            </div>
+            <div class="card-bottom-glow glow-gold"></div>
           </div>
-          <h3>PicturePulse</h3>
-          <p>Camera lens &amp; photo telemetry</p>
-          <svg class="mini-app-ekg" viewBox="0 0 180 24">
-            <path d="M0 12h55l6-8 8 16 8-12 6 4h97" fill="none" stroke="#e8be70" stroke-width="2"/>
-          </svg>
         </div>
-      </div>
 
-      <div class="app-bevel-card card-chill" onclick="openAppModal('chill')">
-        <div class="app-bevel-inner">
-          <div class="app-orb orb-chill">🪷</div>
-          <h3>ChillPulse</h3>
-          <p>Relaxing ambient pulse &amp; soundscapes</p>
-          <svg class="mini-app-ekg" viewBox="0 0 180 24">
-            <path d="M0 14 Q 30 4, 60 14 T 120 14 T 180 14" fill="none" stroke="#f472b6" stroke-width="2"/>
-          </svg>
-        </div>
-      </div>
+        <!-- 3. ChillPulse -->
+        <div class="app-bevel-card card-chill" onclick="openAppModal('chill')">
+          <span class="side-ear ear-left"></span>
+ChillPulse
+Relaxing ambient pulse & soundscapes
+DealPulse
+Shopping pulse & dynamic price tracking
+⚡
 
-      <div class="app-bevel-card card-deal" onclick="openAppModal('deal')">
-        <div class="app-bevel-inner">
-          <div class="app-orb orb-deal">🏷️</div>
-          <h3>DealPulse</h3>
-          <p>Shopping pulse &amp; dynamic price tracking</p>
-          <svg class="mini-app-ekg" viewBox="0 0 180 24">
-            <path d="M0 16h40l12-11 14 15 16-17 12 13h86" fill="none" stroke="#34d399" stroke-width="2"/>
-          </svg>
-        </div>
-      </div>
-    </section>
+THE PULSE HUB
+Live telemetry vitals on bespoke pulse and stand-out Android utility.
 
-    <div id="hub" class="pulse-hub-bar" onclick="openAppModal('hub')">
-      <div class="hub-left">
-        <div class="hub-icon">⚡</div>
-        <div class="hub-text">
-          <strong>THE PULSE HUB</strong>
-          <span>Live telemetry vitals on bespoke pulse and stand-out Android utility.</span>
-        </div>
-      </div>
-      <div class="hub-right">
-        <svg class="hub-wave" viewBox="0 0 120 28">
-          <path d="M0 14h32l8-10 10 20 10-16 8 6h52" fill="none" stroke="#22d3ee" stroke-width="2"/>
-        </svg>
-        <span style="color:var(--gold); font-weight:800;">›</span>
-      </div>
-    </div>
-  </div>
 
-  <div id="appModal" class="modal-overlay" onclick="closeModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="modal-top">
-        <h2 id="modalTitle">App Preview</h2>
-        <button type="button" class="close-btn" onclick="closeModal()">ESC / CLOSE</button>
-      </div>
-      <div class="sim-screen" id="modalSim"></div>
-      <p class="modal-desc" id="modalDesc"></p>
-      <button type="button" class="tap-pulse-btn" style="margin-bottom:0;" onclick="triggerPulse(94, true)">
-        SEND TEST PULSE SIGNAL
-      </button>
-    </div>
-  </div>
 
-  <script src="app.js"></script>
-</body>
-</html>
+
+
+
+›
+
+
+App Preview
+ESC / CLOSE
+
+SEND TEST PULSE SIGNAL
